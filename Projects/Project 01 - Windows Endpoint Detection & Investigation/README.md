@@ -6,6 +6,17 @@ status: in-progress
 
 # Project 01 - Windows Endpoint Detection & Investigation
 
+## Contents
+
+- [[#Project goal|Project goal]]
+- [[#Lab components|Lab components]]
+- [[#Current lab network|Current lab network]]
+- [[#Project navigation|Project documentation]]
+- [[#Completion criteria|Completion criteria]]
+- [[#Evidence discipline|Evidence discipline]]
+
+---
+
 ## Project goal
 
 Build and validate a small SOC-style detection and investigation workflow using a Windows 11 endpoint, Sysmon, PowerShell logging, and Wazuh.
@@ -39,15 +50,20 @@ The VMs use a dedicated libvirt network. In this public copy, its subnet is repr
 
 The host is connected to this virtual network, so do not describe this as isolation from the host. Do not publish real MAC addresses, home-network details, credentials, or private host information.
 
-## Notes in this folder
+## Project navigation
 
-- [01 - Project Scope and Architecture](01%20-%20Project%20Scope%20and%20Architecture.md)
-- [02 - Windows Telemetry Sources](02%20-%20Windows%20Telemetry%20Sources.md)
-- [03 - PowerShell Logging and Wazuh Collection](03%20-%20PowerShell%20Logging%20and%20Wazuh%20Collection.md)
-- [04 - Validation Log](04%20-%20Validation%20Log.md)
-- [05 - Investigation Methodology and Learning Plan](05%20-%20Investigation%20Methodology%20and%20Learning%20Plan.md)
-- [06 - Project Status and Next Milestones](06%20-%20Project%20Status%20and%20Next%20Milestones.md)
-- [07 - Wazuh Raw Archive Collection and Indexing](07%20-%20Wazuh%20Raw%20Archive%20Collection%20and%20Indexing.md)
+| Note | Use |
+|---|---|
+| [[README\|README]] | Project overview and documentation index |
+| [[01 - Project Scope and Architecture\|01 - Scope and Architecture]] | Goal, lab architecture and scope |
+| [[02 - Windows Telemetry Sources\|02 - Windows Telemetry Sources]] | Event sources and field meaning |
+| [[03 - PowerShell Logging and Wazuh Collection\|03 - PowerShell Logging and Wazuh Collection]] | PowerShell policy and Agent collection |
+| [[04 - Validation Log\|04 - Validation Log]] | Test evidence and results |
+| [[05 - Investigation Methodology and Learning Plan\|05 - Investigation Methodology and Learning Plan]] | Learning track and investigation workflow |
+| [[06 - Project Status and Next Milestones\|06 - Project Status and Next Milestones]] | Current phase and next actions |
+| [[07 - Wazuh Raw Archive Collection and Indexing\|07 - Raw Archive Collection and Indexing]] | Archive pipeline investigation |
+| [[08 - Wazuh Components and Configuration Reference\|08 - Wazuh Components Reference]] | Wazuh architecture, files, decoders and rules |
+| [[09 - Commands\|09 - Commands]] | Project operational commands |
 
 ## Completion criteria
 

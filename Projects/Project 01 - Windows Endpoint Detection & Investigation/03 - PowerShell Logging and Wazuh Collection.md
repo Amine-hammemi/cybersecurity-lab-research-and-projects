@@ -6,6 +6,18 @@ status: validated
 
 # PowerShell Logging and Wazuh Collection
 
+## Contents
+
+- [[#PowerShell Script Block Logging|Script Block Logging]]
+- [[#Wazuh Agent collection configuration|Agent collection configuration]]
+- [[#Restarting the Windows agent|Restart the Windows Agent]]
+- [[#Search in Wazuh Dashboard|Dashboard search]]
+- [[#Controlled local test|Controlled test]]
+- [[#Troubleshooting lessons|Troubleshooting lessons]]
+- [[#Project navigation|Project navigation]]
+
+---
+
 ## PowerShell Script Block Logging
 
 PowerShell Script Block Logging records script-block content as Event ID 4104 in:
@@ -122,7 +134,7 @@ A benign test script block was executed:
 
 The marker was found in a local Event ID 4104 record after Script Block Logging was enabled.
 
-The PowerShell provider events later became visible in Wazuh after the agent restart. The exact marker's presence in the Wazuh document was not separately confirmed in the recorded session, so I do not claim that exact marker was verified end-to-end.
+The PowerShell provider events later became visible in Wazuh after the agent restart. The exact marker was not confirmed in Wazuh. A separate controlled Event ID 4104 test on 2026-11-28 was later confirmed end-to-end; see [[04 - Validation Log|04 - Validation Log]].
 
 ## Troubleshooting lessons
 
@@ -134,3 +146,18 @@ The PowerShell provider events later became visible in Wazuh after the agent res
 6. Restart the agent after changing `ossec.conf`.
 7. Search Wazuh using the provider field observed in actual documents.
 8. Distinguish collection, indexing, and alert generation.
+
+## Project navigation
+
+| Note | Use |
+|---|---|
+| [[README\|README]] | Project overview and documentation index |
+| [[01 - Project Scope and Architecture\|01 - Scope and Architecture]] | Goal, lab architecture and scope |
+| [[02 - Windows Telemetry Sources\|02 - Windows Telemetry Sources]] | Event sources and field meaning |
+| [[03 - PowerShell Logging and Wazuh Collection\|03 - PowerShell Logging and Wazuh Collection]] | PowerShell policy and Agent collection |
+| [[04 - Validation Log\|04 - Validation Log]] | Test evidence and results |
+| [[05 - Investigation Methodology and Learning Plan\|05 - Investigation Methodology and Learning Plan]] | Learning track and investigation workflow |
+| [[06 - Project Status and Next Milestones\|06 - Project Status and Next Milestones]] | Current phase and next actions |
+| [[07 - Wazuh Raw Archive Collection and Indexing\|07 - Raw Archive Collection and Indexing]] | Archive pipeline investigation |
+| [[08 - Wazuh Components and Configuration Reference\|08 - Wazuh Components Reference]] | Wazuh architecture, files, decoders and rules |
+| [[09 - Commands\|09 - Commands]] | Project operational commands |

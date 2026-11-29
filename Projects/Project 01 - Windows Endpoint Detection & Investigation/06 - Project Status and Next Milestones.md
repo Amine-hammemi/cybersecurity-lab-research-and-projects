@@ -6,89 +6,145 @@ status: in-progress
 
 # Project Status and Next Milestones
 
-## Executive summary
+## Contents
 
-**Project 01 is not finished.** The endpoint telemetry foundation is substantially configured and partially validated. The main detection-engineering and investigation work remains.
+- [[#Current status|Current status]]
+- [[#Progress by phase|Progress by phase]]
+- [[#Next milestones|Next milestones]]
+- [[#Completion criteria|Completion criteria]]
+- [[#Related project notes|Related project notes]]
+    
 
-The current achievement is meaningful: Windows can generate Sysmon and PowerShell telemetry, the Wazuh Agent is configured to collect both channels, and raw Sysmon events are confirmed in the Wazuh archive index and searchable through Discover. On 2026-11-24, a controlled Sysmon Event ID 11 was correlated from the local Windows event through the Manager archive and into Discover, including its structured fields.
+---
 
-However, this is infrastructure and telemetry validation—not yet a complete detection-and-response project.
+## Current status
+
+**Project 01 is in progress.** The telemetry foundation is validated, and initial built-in PowerShell detection has been confirmed. Custom detection engineering, correlation and incident investigation remain.
+
+### Current phase
+
+**Detection Engineering**
+
+The next objective is to define a controlled behaviour, identify its expected telemetry, and develop and validate a focused detection.
 
 ## Progress by phase
 
-| Phase | Status | Notes |
+|Phase|Status|Evidence / reference|
 |---|---|---|
-| Lab architecture | Configured | Windows, Wazuh and Kali on `isolated-lab` |
-| Wazuh stack | Configured / previously validated | Manager, Indexer and Dashboard running during lab work |
-| Windows endpoint | Configured | Windows 11 VM |
-| Sysmon | Locally validated | Event ID 1 records observed |
-| PowerShell logging | Locally validated | Script Block Logging enabled; controlled 4104 marker found locally |
-| Wazuh Sysmon collection | Validated | Sysmon provider events visible |
-| Wazuh PowerShell collection | Validated | PowerShell provider events visible after agent restart |
-| Wazuh Manager JSON archives | Validated | Windows events written to `archives.json` |
-| Filebeat archive indexing | Validated | `archives.enabled: true`; archive index populated |
-| Sysmon raw event in Discover | Validated | Event ID 13 and controlled Event ID 11 retrieved from `wazuh-archives-4.x-*` |
-| Controlled Sysmon Event ID 11 | End-to-end validated | Exact event correlated by Event Record ID, Process GUID, Process ID and target filename |
-| Exact 4104 marker in Wazuh archives | Not confirmed | Still needs retrieval from the archive data view |
-| Controlled suspicious scenario | In progress / not yet complete | One benign file-creation test is validated; broader repeatable scenario remains |
-| Custom Wazuh detection | Not started | Rule logic and tuning remain |
-| Event correlation | Not started | Need process/script/file/task timeline |
-| Incident report | Not started | Requires investigation evidence |
+|Lab architecture|Configured|[[01 - Project Scope and Architecture\|Scope and Architecture]]|
+|Windows endpoint and Wazuh Agent|Validated|[[04 - Validation Log\|Validation Log]]|
+|Sysmon and PowerShell collection|Validated|[[04 - Validation Log\|Validation Log]]|
+|Raw archive collection and indexing|Validated|[[07 - Wazuh Raw Archive Collection and Indexing\|Archive Collection and Indexing]]|
+|Controlled Sysmon Event ID 11|End-to-end validated|[[04 - Validation Log\|Validation Log]]|
+|Controlled PowerShell Event ID 4104|End-to-end validated|[[04 - Validation Log\|Validation Log]]|
+|Built-in PowerShell rule 91805|Matching alerts validated|[[04 - Validation Log\|Validation Log]]|
+|Custom detection rules|Pending|—|
+|Controlled suspicious-activity scenario|Pending|—|
+|Cross-source correlation|Pending|—|
+|Incident investigation and report|Pending|—|
 
-## What remains
+## Next milestones
 
-### Priority 1 — Build Windows fundamentals
-Complete the five-module foundation track in [05 - Investigation Methodology and Learning Plan](05%20-%20Investigation%20Methodology%20and%20Learning%20Plan.md).
+### 1. Complete Windows fundamentals
 
-### Priority 2 — Finish telemetry validation
-- Generate a fresh controlled 4104 event.
-- Search for the exact marker in Wazuh.
-- Inspect the indexed 4104 document's actual fields.
-- Record evidence and any configuration limitations.
-- The controlled Sysmon Event ID 11 path is now validated end-to-end; see [04 - Validation Log](04%20-%20Validation%20Log.md) and [07 - Wazuh Raw Archive Collection and Indexing](07%20-%20Wazuh%20Raw%20Archive%20Collection%20and%20Indexing.md).
+Complete the five-module foundation track in [[05 - Investigation Methodology and Learning Plan|05 - Investigation Methodology and Learning Plan]].
 
-### Priority 3 — Design a controlled scenario
-Create a benign simulation that exercises:
+Focus on understanding the Windows process, PowerShell and event evidence needed for the investigation—not just completing the exercises.
+
+### 2. Define a controlled scenario
+
+Design a repeatable, benign scenario that produces relevant telemetry, such as:
+
 - PowerShell process creation.
+    
 - Script Block Logging.
-- A harmless file creation.
+    
+- Harmless file creation.
+    
 - A child process launch, if needed.
-- Optionally a scheduled task in a disposable test context, only after understanding Task Scheduler.
+    
 
-Do not download or execute untrusted scripts. Use scripts written for the lab and clearly identified test markers.
+Consider scheduled-task activity only after reviewing how Task Scheduler works and how to validate its events.
 
-### Priority 4 — Detection engineering
-- Identify the telemetry needed for each behaviour.
-- Review existing Wazuh rules before writing custom ones.
-- Create a narrowly scoped custom rule.
-- Test both expected matches and benign lookalikes.
+Use lab-written scripts and clear test markers. Do not download or execute untrusted scripts.
+
+### 3. Develop and validate detection logic
+
+- Identify the expected telemetry for each scenario step.
+    
+- Review existing Wazuh rules before creating custom rules.
+    
+- Build a narrowly scoped custom rule.
+    
+- Test expected matches and benign lookalikes.
+    
 - Tune false positives and document limitations.
+    
 
-### Priority 5 — Investigation and reporting
+### 4. Investigate and report
+
 - Reconstruct the process and script timeline.
-- Identify user, parent process, command line, file paths, and persistence evidence if applicable.
+    
+- Identify relevant users, parent processes, command lines and file paths.
+    
+- Include persistence evidence only if the scenario actually tests it.
+    
 - Separate observed facts from hypotheses.
-- Reach a supported classification.
-- Produce an incident report with evidence and confidence.
+    
+- Produce an evidence-based incident report with a supported classification.
+    
 
-### Priority 6 — Portfolio packaging
+### 5. Prepare the portfolio version
+
 - Add sanitized architecture and telemetry diagrams.
-- Include screenshots and sample event fields with sensitive data redacted.
-- Document setup, test procedure, detection logic, results, limitations, and lessons learned.
-- Never claim that an alert or investigation was validated if it was not.
+    
+- Include selected screenshots and sample fields with sensitive information redacted.
+    
+- Document setup, scenario, detection logic, results and limitations.
+    
+- Claim only what the evidence demonstrates.
+    
 
-## Current overall assessment
+## Completion criteria
 
-The project is at the **telemetry foundation / pre-detection stage**.
+Project 01 can be considered complete when it contains:
 
-A reasonable next move is to pause the attack scenario and complete the Windows fundamentals track. This directly addresses the knowledge gaps exposed during the first investigation exercises and will make later detection work more meaningful.
+- A documented, controlled scenario.
+    
+- A validated custom detection rule.
+    
+- Evidence of expected matches and benign lookalike testing.
+    
+- A correlated event timeline.
+    
+- An evidence-based investigation report.
+    
+- Clear documentation of limitations and lessons learned.
+    
 
+## Related project notes
 
-## Latest checkpoint — 2026-11-24
+| Note                                                                                                                  | Use                                                   |
+| --------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| [[README\|README]]                                                                                                   | Project entry point and documentation index           |
+| [[01 - Project Scope and Architecture\|01 - Project Scope and Architecture]]                               | Project goal, architecture and scope                  |
+| [[04 - Validation Log\|04 - Validation Log]]                                                                   | Detailed test evidence and results                    |
+| [[05 - Investigation Methodology and Learning Plan\|05 - Investigation Methodology and Learning Plan]]   | Windows fundamentals and investigation learning track |
+| [[07 - Wazuh Raw Archive Collection and Indexing\|07 - Wazuh Raw Archive Collection and Indexing]]     | Archive and indexing pipeline                         |
+| [[08 - Wazuh Components and Configuration Reference\|08 - Wazuh Components and Configuration Reference]] | Wazuh component and configuration reference           |
+| [[09 - Commands\|09 - Project 01 Commands]]                                                       | Project-specific operational commands                 |
 
-- A narrowly scoped Sysmon `FileCreate` include rule was added to the existing Sysmon Modular configuration after creating a backup.
-- The XML parsed successfully, Sysmon accepted the updated configuration, and the active configuration showed the rule under Event ID 11's `FileCreate` filter.
-- A fresh test file generated local Event ID 11. The same event was found in `archives.json` and in the `wazuh-archives` Discover data view.
-- The event's Event Record ID, Process GUID, Process ID and target filename matched across endpoint and Manager evidence.
-- This closes the raw-event collection/indexing checkpoint for this controlled Event ID 11. It does not mean a custom detection or full investigation is complete.
-- [04 - Validation Log](04%20-%20Validation%20Log.md) records the evidence and troubleshooting. [07 - Wazuh Raw Archive Collection and Indexing](07%20-%20Wazuh%20Raw%20Archive%20Collection%20and%20Indexing.md) documents the archive/indexing pipeline.
+## Project navigation
+
+| Note                                                                                                   | Use                                           |
+| ------------------------------------------------------------------------------------------------------ | --------------------------------------------- |
+| [[README\|README]]                                                                                     | Project overview and documentation index      |
+| [[01 - Project Scope and Architecture\|01 - Scope and Architecture]]                                   | Goal, lab architecture and scope              |
+| [[02 - Windows Telemetry Sources\|02 - Windows Telemetry Sources]]                                     | Event sources and field meaning               |
+| [[03 - PowerShell Logging and Wazuh Collection\|03 - PowerShell Logging and Wazuh Collection]]         | PowerShell policy and Agent collection        |
+| [[04 - Validation Log\|04 - Validation Log]]                                                           | Test evidence and results                     |
+| [[05 - Investigation Methodology and Learning Plan\|05 - Investigation Methodology and Learning Plan]] | Learning track and investigation workflow     |
+| [[06 - Project Status and Next Milestones\|06 - Project Status and Next Milestones]]                   | Current phase and next actions                |
+| [[07 - Wazuh Raw Archive Collection and Indexing\|07 - Raw Archive Collection and Indexing]]           | Archive pipeline investigation                |
+| [[08 - Wazuh Components and Configuration Reference\|08 - Wazuh Components Reference]]                 | Wazuh architecture, files, decoders and rules |
+| [[09 - Commands\|09 - Commands]]                                                                       | Project operational commands                  |

@@ -6,6 +6,17 @@ status: in-progress
 
 # Investigation Methodology and Learning Plan
 
+## Contents
+
+- [[#What I learned about investigation|Investigation principles]]
+- [[#A practical investigation workflow|Investigation workflow]]
+- [[#Learning gap identified|Learning gap]]
+- [[#Foundation track before resuming the investigation scenario|Windows foundation track]]
+- [[#Learning method|Learning method]]
+- [[#Project navigation|Project navigation]]
+
+---
+
 ## What I learned about investigation
 
 A SOC analyst should not label an event malicious based only on a process name, command, directory, or filename.
@@ -94,3 +105,18 @@ For each concept:
 6. Apply it to a small investigation scenario.
 
 I should not memorize suspicious filenames or commands without understanding their normal purpose and context.
+
+## Project navigation
+
+| Note | Use |
+|---|---|
+| [[README\|README]] | Project overview and documentation index |
+| [[01 - Project Scope and Architecture\|01 - Scope and Architecture]] | Goal, lab architecture and scope |
+| [[02 - Windows Telemetry Sources\|02 - Windows Telemetry Sources]] | Event sources and field meaning |
+| [[03 - PowerShell Logging and Wazuh Collection\|03 - PowerShell Logging and Wazuh Collection]] | PowerShell policy and Agent collection |
+| [[04 - Validation Log\|04 - Validation Log]] | Test evidence and results |
+| [[05 - Investigation Methodology and Learning Plan\|05 - Investigation Methodology and Learning Plan]] | Learning track and investigation workflow |
+| [[06 - Project Status and Next Milestones\|06 - Project Status and Next Milestones]] | Current phase and next actions |
+| [[07 - Wazuh Raw Archive Collection and Indexing\|07 - Raw Archive Collection and Indexing]] | Archive pipeline investigation |
+| [[08 - Wazuh Components and Configuration Reference\|08 - Wazuh Components Reference]] | Wazuh architecture, files, decoders and rules |
+| [[09 - Commands\|09 - Commands]] | Project operational commands |
