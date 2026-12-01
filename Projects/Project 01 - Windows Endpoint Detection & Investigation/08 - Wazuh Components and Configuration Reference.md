@@ -32,15 +32,15 @@ This note is my reference for the Wazuh components and files I use in Project 01
 
 Wazuh is made up of several components. Each one has a different responsibility.
 
-|Component|Main responsibility|
-|---|---|
-|Wazuh Agent|Collects configured endpoint events and forwards them to the Manager|
-|Wazuh Manager|Receives, decodes, and analyzes events using rules|
-|Decoders|Extract fields and structure information from incoming events|
-|Rules|Evaluate decoded events and determine whether they should generate alerts|
-|Filebeat|Forwards configured Wazuh log files to the Indexer|
-|Wazuh Indexer|Stores and indexes data for searching|
-|Wazuh Dashboard|Provides the interface for searching events and investigating alerts|
+| Component       | Main responsibility                                                       |
+| --------------- | ------------------------------------------------------------------------- |
+| Wazuh Agent     | Collects configured endpoint events and forwards them to the Manager      |
+| Wazuh Manager   | Receives, decodes, and analyzes events using rules                        |
+| Decoders        | Extract fields and structure information from incoming events             |
+| Rules           | Evaluate decoded events and determine whether they should generate alerts |
+| Filebeat        | Forwards configured Wazuh log files to the Indexer                        |
+| Wazuh Indexer   | Stores and indexes data for searching                                     |
+| Wazuh Dashboard | Provides the interface for searching events and investigating alerts      |
 
 ### Architecture in this lab
 
@@ -128,11 +128,11 @@ Two settings we inspected during Project 01:
 <log_alert_level>3</log_alert_level>
 ```
 
-|Setting|Meaning|
-|---|---|
-|`logall`|Controls archiving of all received events in the standard archive format|
-|`logall_json`|Controls archiving of all received events in JSON format|
-|`log_alert_level`|Minimum rule level for an alert to be written to the alert output|
+| Setting           | Meaning                                                                  |
+| ----------------- | ------------------------------------------------------------------------ |
+| `logall`          | Controls archiving of all received events in the standard archive format |
+| `logall_json`     | Controls archiving of all received events in JSON format                 |
+| `log_alert_level` | Minimum rule level for an alert to be written to the alert output        |
 
 In our lab, `logall_json` is enabled, so raw events are available in the JSON archive.
 
